@@ -16,3 +16,5 @@ sync_report.json
 connector_report.json
 *.log
 demo_test/
+# Business Sync local mock state and reports
+.business_demo_data/
