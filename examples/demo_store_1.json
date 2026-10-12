@@ -1,0 +1,12 @@
+{
+  "profile": "demo_store_1",
+  "mode": "mock",
+  "odoo": {
+    "inventory_url": "http://127.0.0.1:8765/inventory"
+  },
+  "shopify": {
+    "inventory_url": "http://127.0.0.1:8766/inventory",
+    "update_url": "http://127.0.0.1:8766/inventory/update"
+  },
+  "dry_run": true
+}

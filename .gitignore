@@ -1,0 +1,18 @@
+# Python and IDE
+.venv/
+venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+# Secrets, local data and generated reports
+.env
+.env.*
+config.json
+profiles/*.json
+odoo_inventory.json
+shopify_inventory.json
+sync_report.json
+connector_report.json
+*.log
+demo_test/
