@@ -1,0 +1,51 @@
+name: Business Sync mock tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/business-sync-mock]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test dry run
+        run: |
+          python setup_business_demo.py
+          python business_sync.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path(".business_demo_data/business_report.json").read_text())
+          assert report["summary"] == {
+              "inventory_updates": 2, "inventory_missing": 1,
+              "orders_to_import": 1, "tracking_updates": 1, "warnings": 0
+          }, report["summary"]
+          print("PASS: dry-run expected business sync actions")
+          PY
+      - name: Apply only to synthetic mock data and verify idempotency
+        run: |
+          printf 'APPLY MOCK\n' | python business_sync.py --apply-mock
+          python business_sync.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path(".business_demo_data/business_report.json").read_text())
+          assert report["summary"] == {
+              "inventory_updates": 0, "inventory_missing": 1,
+              "orders_to_import": 0, "tracking_updates": 0, "warnings": 0
+          }, report["summary"]
+          print("PASS: no duplicate updates on second run")
+          PY

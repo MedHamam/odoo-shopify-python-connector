@@ -1,0 +1,9 @@
+[
+  {
+    "fulfillment_id": "FUL-1001",
+    "order_id": "SHP-1001",
+    "status": "shipped",
+    "carrier": "DemoCarrier",
+    "tracking_number": "DEMO-TRACK-1001"
+  }
+]

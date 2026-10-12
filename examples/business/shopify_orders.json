@@ -1,0 +1,22 @@
+[
+  {
+    "order_id": "SHP-1001",
+    "status": "paid",
+    "lines": [
+      {
+        "sku": "SKU-001",
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "order_id": "SHP-1002",
+    "status": "paid",
+    "lines": [
+      {
+        "sku": "SKU-002",
+        "quantity": 1
+      }
+    ]
+  }
+]
